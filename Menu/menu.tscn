@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dbr0gc80066k8"]
+
+[ext_resource type="Script" uid="uid://boxf03nsoau60" path="res://Menu/menu.gd" id="1_rwxi6"]
+[ext_resource type="Texture2D" uid="uid://cmudqkbsgferf" path="res://icon.svg" id="2_ihied"]
+[ext_resource type="Texture2D" uid="uid://cookmgdtrluaj" path="res://res/Background/Purple.png" id="3_raj00"]
+
+[node name="Menu" type="CanvasLayer" unique_id=1853685740]
+script = ExtResource("1_rwxi6")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1540800561]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -68.0
+offset_right = 54.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=812071369]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Start_Game" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2018425219]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Начать игру"
+
+[node name="HIScore" type="Button" parent="MarginContainer/VBoxContainer" unique_id=280191179]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Рекорды"
+
+[node name="Option" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1957727373]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Настройки"
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=88107421]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Выход"
+
+[node name="Icon" type="Sprite2D" parent="MarginContainer/VBoxContainer" unique_id=1764433100]
+position = Vector2(128, -62.500008)
+scale = Vector2(0.75, 0.7578125)
+texture = ExtResource("2_ihied")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=53160354]
+
+[node name="StillParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=632897777]
+motion_scale = Vector2(0, 0)
+
+[node name="Purple" type="Sprite2D" parent="ParallaxBackground/StillParallaxLayer" unique_id=1239387754]
+position = Vector2(241.99997, 239.50002)
+scale = Vector2(7.624999, 7.6093755)
+texture = ExtResource("3_raj00")
+
+[node name="MoveParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=314919514]
+motion_scale = Vector2(1.2, 1.2)
+motion_mirroring = Vector2(480, 480)
+
+[node name="Purple" type="Sprite2D" parent="ParallaxBackground/MoveParallaxLayer" unique_id=2047610693]
+self_modulate = Color(1, 1, 0.22352941, 1)
+position = Vector2(239.0021, 241.49712)
+rotation = 0.7862219
+scale = Vector2(4.8494444, 4.8494444)
+texture = ExtResource("3_raj00")
+
+[node name="MoveParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1641564813]
+motion_mirroring = Vector2(480, 480)
+
+[node name="Purple" type="Sprite2D" parent="ParallaxBackground/MoveParallaxLayer2" unique_id=2001189681]
+self_modulate = Color(1, 0.101960786, 0.22352941, 0.34509805)
+position = Vector2(239.0021, 241.49712)
+rotation = 0.7862219
+scale = Vector2(4.8494444, 4.8494444)
+texture = ExtResource("3_raj00")
+
+[node name="MoveParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground" unique_id=166089195]
+motion_scale = Vector2(0.8, 0.8)
+motion_mirroring = Vector2(480, 480)
+
+[node name="Purple" type="Sprite2D" parent="ParallaxBackground/MoveParallaxLayer3" unique_id=1208216821]
+self_modulate = Color(1, 0.101960786, 0.22352941, 0.34509805)
+position = Vector2(239.0021, 241.49712)
+rotation = 0.7862219
+scale = Vector2(4.8494444, 4.8494444)
+texture = ExtResource("3_raj00")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Start_Game" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HIScore" to="." method="_on_hi_score_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bxpqjdokw6ume"]
+
+[ext_resource type="Script" uid="uid://cloxyjns108tt" path="res://Exit_Door/exit_door.gd" id="1_0ssvi"]
+[ext_resource type="Texture2D" uid="uid://cmly0cx3bh4u2" path="res://res/ExitDoor/closedDoor.png" id="1_jrv7i"]
+[ext_resource type="Texture2D" uid="uid://dx4gxydrnaeww" path="res://res/ExitDoor/OpenDoor.png" id="2_0ssvi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1fef"]
+size = Vector2(18, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khhxn"]
+size = Vector2(86, 70)
+
+[node name="Exit_Door" type="Node2D" unique_id=689468808]
+script = ExtResource("1_0ssvi")
+
+[node name="ClosedDoor" type="Sprite2D" parent="." unique_id=679607181]
+position = Vector2(0, -21.999998)
+scale = Vector2(0.08496094, 0.08496094)
+texture = ExtResource("1_jrv7i")
+metadata/_edit_lock_ = true
+
+[node name="OpenDoor" type="Sprite2D" parent="." unique_id=693909691]
+visible = false
+position = Vector2(-2.6093762, -23.109375)
+scale = Vector2(0.08050537, 0.070739746)
+texture = ExtResource("2_0ssvi")
+metadata/_edit_lock_ = true
+
+[node name="Go_To_Next" type="Area2D" parent="." unique_id=377551322]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Go_To_Next" unique_id=1125208204]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_s1fef")
+
+[node name="Door_Open_Anim" type="Area2D" parent="." unique_id=774082637]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door_Open_Anim" unique_id=650238596]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_khhxn")
+
+[connection signal="body_entered" from="Go_To_Next" to="." method="_on_go_to_next_body_entered"]
+[connection signal="body_entered" from="Door_Open_Anim" to="." method="_on_door_open_anim_body_entered"]
+[connection signal="body_exited" from="Door_Open_Anim" to="." method="_on_door_open_anim_body_exited"]

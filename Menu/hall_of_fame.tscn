@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dagfn5spvb7bb"]
+
+[ext_resource type="Script" uid="uid://bvyh2edtgx7xe" path="res://Menu/hall_of_fame.gd" id="1_gpnva"]
+
+[node name="Hall_of_fame" type="CanvasLayer" unique_id=1467687830]
+script = ExtResource("1_gpnva")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=778243931]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2062414310]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="Hi_Score" type="Label" parent="MarginContainer/VBoxContainer" unique_id=790590984]
+layout_mode = 2
+text = "Лучший рекорд: ???"
+horizontal_alignment = 1
+
+[node name="Go_Back" type="Button" parent="MarginContainer/VBoxContainer" unique_id=809215237]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "НАЗАД"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Go_Back" to="." method="_on_go_back_pressed"]

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cnaxadltl5jxv"]
+
+[ext_resource type="Script" uid="uid://4slqmlj6xasa" path="res://Menu/in_game_menu.gd" id="1_2njnt"]
+
+[node name="In_Game_Menu" type="CanvasLayer" unique_id=296283513]
+process_mode = 3
+script = ExtResource("1_2njnt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1070114118]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.0
+offset_bottom = 85.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=513666655]
+layout_mode = 2
+
+[node name="ButtonToMenu" type="Button" parent="VBoxContainer/MarginContainer" unique_id=1945755658]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "В МЕНЮ"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1290328377]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer2" unique_id=965809314]
+layout_mode = 2
+
+[node name="Score" type="Label" parent="VBoxContainer2/MarginContainer2" unique_id=388694821]
+layout_mode = 2
+text = "Очки: ???"
+
+[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer2" unique_id=9299324]
+layout_mode = 2
+
+[node name="Hi_Score" type="Label" parent="VBoxContainer2/MarginContainer3" unique_id=1329195708]
+layout_mode = 2
+text = "Рекорд: ???"
+
+[node name="ConfirmationMenu" type="VBoxContainer" parent="." unique_id=1741784628]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -47.75
+offset_right = 70.0
+offset_bottom = 47.75
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="ConfirmationMenu" unique_id=1765880163]
+layout_mode = 2
+text = "ВЫ УВЕРЕНЫ ?"
+horizontal_alignment = 1
+
+[node name="ButtonYes" type="Button" parent="ConfirmationMenu" unique_id=8325065]
+layout_mode = 2
+text = "ДА"
+
+[node name="ButtonNo" type="Button" parent="ConfirmationMenu" unique_id=17576692]
+layout_mode = 2
+text = "НЕТ"
+
+[connection signal="pressed" from="VBoxContainer/MarginContainer/ButtonToMenu" to="." method="_on_button_to_menu_pressed"]
+[connection signal="pressed" from="ConfirmationMenu/ButtonYes" to="." method="_on_button_yes_pressed"]
+[connection signal="pressed" from="ConfirmationMenu/ButtonNo" to="." method="_on_button_no_pressed"]
